@@ -7,10 +7,11 @@ import {
 } from '$core/utils/fetch.js';
 import * as Task from 'true-myth/task';
 
-import { serialize } from './serde.js';
 import type { Data } from './types.js';
-import { validate } from './validation.js';
+
+import { serialize } from './serde.js';
 import streamMockData from './stream.mock.json' with { type: 'json' };
+import { validate } from './validation.js';
 
 //
 

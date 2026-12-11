@@ -4,6 +4,7 @@
 	import { highlighterPromise } from '$lib/shiki.js';
 	import { setShadcnThemeContext } from '$lib/sjsf/theme.shadcn.js';
 	import { openDB } from 'idb';
+	import { SvelteURL } from 'svelte/reactivity';
 
 	import type { AppDBSchema } from './shared/index.js';
 
@@ -14,7 +15,7 @@
 	import { IDBProjectsRepository } from './projects/idb-projects-repository.js';
 	import { themeManager } from './theme.svelte.js';
 
-	const clearLink = new URL(location.href);
+	const clearLink = new SvelteURL(location.href);
 	clearLink.search = '';
 	clearLink.hash = '';
 

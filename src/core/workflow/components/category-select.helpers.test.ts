@@ -1,8 +1,7 @@
 import { Catalog } from '$core';
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { appData } from '$core/app/app.svelte.js';
 import { DEFAULT_STREAM } from '$core/app/utils.js';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import {
 	clearWorkflowCategorySlugs,

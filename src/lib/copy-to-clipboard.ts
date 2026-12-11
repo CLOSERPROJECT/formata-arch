@@ -1,5 +1,5 @@
 function fallbackCopyTextToClipboard(text: string) {
-  var textArea = document.createElement('textarea')
+  const textArea = document.createElement('textarea')
   textArea.value = text
 
   // Avoid scrolling to bottom

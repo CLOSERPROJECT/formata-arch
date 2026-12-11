@@ -1,5 +1,4 @@
 import { Catalog } from '$core';
-
 import { appData } from '$core/app/app.svelte.js';
 
 export function filteredSubCategories(

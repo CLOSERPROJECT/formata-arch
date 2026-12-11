@@ -6,8 +6,8 @@
 	import Button from '$lib/components/ui/button/button.svelte';
 	import * as Sidebar from '$lib/components/ui/sidebar/index.js';
 
-	import ImportStreamDialog from './import-stream-dialog.svelte';
 	import { isActive, p } from './_index.js';
+	import ImportStreamDialog from './import-stream-dialog.svelte';
 
 	//
 

@@ -1,5 +1,3 @@
-import type { Schema as JSONSchema } from '@sjsf/form';
-
 //
 
 export const Schema = {
@@ -140,4 +138,5 @@ export const Schema = {
 			}
 		}
 	}
-} as const satisfies JSONSchema;
+	// No `satisfies JSONSchema`: @sjsf/form Schema omits draft-2019 keywords like dependentRequired.
+} as const;

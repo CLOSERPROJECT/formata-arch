@@ -1,10 +1,9 @@
-import Ajv2019, { type ErrorObject } from 'ajv/dist/2019.js';
+import { Ajv2019, type ErrorObject } from 'ajv/dist/2019.js';
 import { Result } from 'true-myth/result';
-
-import * as Catalog from '../catalog/index.js';
 
 import type { Data } from './types.js';
 
+import * as Catalog from '../catalog/index.js';
 import { Schema } from './schema.js';
 
 //

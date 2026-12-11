@@ -1,6 +1,6 @@
+import type { ParseImportResult } from '$core/app/import-result.js';
 import type { ErrorObject } from 'ajv';
 
-import type { ParseImportResult } from '$core/app/import-result.js';
 import { app } from '$core/app/index.js';
 
 //

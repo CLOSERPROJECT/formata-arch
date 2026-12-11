@@ -1,6 +1,5 @@
-import type { ErrorObject } from 'ajv';
-
 import type { Stream } from '$core';
+import type { ErrorObject } from 'ajv';
 
 export type ParseImportResult =
 	| { status: 'blocking'; message: string }

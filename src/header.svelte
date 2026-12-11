@@ -1,20 +1,19 @@
 <script lang="ts">
-	import OpenBook from '@lucide/svelte/icons/book-open';
 	import { Moon, Sun, Hammer, Pencil } from '@lucide/svelte';
 	import { preventPageReload } from '@sjsf/form/prevent-page-reload.svelte';
-
-	import Github from '$lib/components/github.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
 	import { CopyButton } from '$lib/components/copy-button/index.js';
+	import { Button } from '$lib/components/ui/button/index.js';
 	import { encodeJson } from '$lib/url.js';
+	import { SvelteURL } from 'svelte/reactivity';
 
-	import type { ProjectsContext } from './projects/context.svelte.js';
 	import type { BuilderContext } from './builder/context.svelte.js';
+	import type { ProjectsContext } from './projects/context.svelte.js';
+
 	import { PreviewSubRouteName, RouteName } from './builder/model.js';
-	import ProjectsControls from './projects/project-controls.svelte';
-	import ProjectsDialog from './projects/projects-dialog.svelte';
 	import ConfirmationDialog from './projects/confirmation-dialog.svelte';
 	import GenericProjectDialog from './projects/generic-project-dialog.svelte';
+	import ProjectsControls from './projects/project-controls.svelte';
+	import ProjectsDialog from './projects/projects-dialog.svelte';
 	import { themeManager } from './theme.svelte.js';
 
 	const { ctx, builder }: { ctx: ProjectsContext; builder: BuilderContext } = $props();
@@ -25,7 +24,7 @@
 		}
 	});
 
-	const clearLink = new URL(location.href);
+	const clearLink = new SvelteURL(location.href);
 	clearLink.search = '';
 	clearLink.hash = '';
 
@@ -68,7 +67,7 @@
 		<CopyButton
 			variant="outline"
 			text={() => {
-				const url = new URL(window.location.href);
+				const url = new SvelteURL(window.location.href);
 				url.search = '';
 				url.hash = encodeJson(builder.exportState());
 				return url.toString();
