@@ -2,6 +2,7 @@
 	import {
 		createRangeNode,
 		RANGE_VALUE_TYPE_TITLES,
+		RANGE_VALUE_TYPES,
 		type NodeType
 	} from '$lib/builder/index.js';
 

@@ -52,7 +52,7 @@ export interface AbstractNode<T extends NodeType> {
 
 export interface AbstractCustomizableNode<
 	T extends NodeType,
-	O extends object
+	O extends {}
 > extends AbstractNode<T> {
 	options: CommonOptions & O;
 }

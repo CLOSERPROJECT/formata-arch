@@ -2,6 +2,8 @@ import type {
 	ComponentProps,
 	ComponentType,
 	FieldCommonProps,
+	Theme as SJSFTheme,
+	UiOptions,
 	UiSchema
 } from '@sjsf/form';
 import type { WidgetCommonProps } from '@sjsf/form/fields/widgets';
@@ -16,6 +18,10 @@ import '@sjsf/form/fields/extra/array-native-files-include';
 import '@sjsf/form/fields/extra/array-files-include';
 import '@sjsf/form/fields/extra/array-tags-include';
 
+import { theme as basic } from '@sjsf/basic-theme';
+import basicStyles from '@sjsf/basic-theme/css/basic.css?raw';
+import picoStyles from '@picocss/pico/css/pico.css?raw';
+import picoAdapterStyles from '@sjsf/basic-theme/css/pico.css?raw';
 import '@sjsf/basic-theme/extra-widgets/checkboxes-include';
 import '@sjsf/basic-theme/extra-widgets/date-picker-include';
 import '@sjsf/basic-theme/extra-widgets/file-include';
@@ -24,6 +30,9 @@ import '@sjsf/basic-theme/extra-widgets/radio-include';
 import '@sjsf/basic-theme/extra-widgets/range-include';
 import '@sjsf/basic-theme/extra-widgets/textarea-include';
 
+
+import { theme as shadcn4 } from '@sjsf/shadcn4-theme';
+import shadcn4Styles from '@sjsf/shadcn4-theme/styles.css?raw';
 import '@sjsf/shadcn4-theme/extra-widgets/checkboxes-include';
 import '@sjsf/shadcn4-theme/extra-widgets/combobox-include';
 import '@sjsf/shadcn4-theme/extra-widgets/date-picker-include';
@@ -37,12 +46,14 @@ import '@sjsf/shadcn4-theme/extra-widgets/range-slider-include';
 import '@sjsf/shadcn4-theme/extra-widgets/switch-include';
 import '@sjsf/shadcn4-theme/extra-widgets/textarea-include';
 
+
+
 export type FieldType = {
-	[T in ComponentType]: ComponentProps[T] extends FieldCommonProps<unknown> ? T : never;
+	[T in ComponentType]: ComponentProps[T] extends FieldCommonProps<any> ? T : never;
 }[ComponentType];
 
 export type WidgetType = {
-	[T in ComponentType]: ComponentProps[T] extends WidgetCommonProps<unknown> ? T : never;
+	[T in ComponentType]: ComponentProps[T] extends WidgetCommonProps<any> ? T : never;
 }[ComponentType];
 
 export enum ActualTheme {
@@ -97,7 +108,7 @@ function mergeUiSchemaItems(
 	return mergeUiSchemas(lItems as UiSchema, rItems as UiSchema);
 }
 
-const COMMON_NESTED_KEYS = ['layouts', 'buttons'] as const;
+const COMMON_NESTED_KEYS = ['layouts', 'buttons'] as const satisfies (keyof UiOptions)[];
 
 export function mergeUiSchemas(left: UiSchema, right: UiSchema): UiSchema {
 	const merged = Object.assign({}, left, right);
@@ -106,11 +117,11 @@ export function mergeUiSchemas(left: UiSchema, right: UiSchema): UiSchema {
 		const l = left[key];
 		const r = right[key];
 		if (key === 'ui:options' || key === 'ui:components' || key === 'ui:globalOptions') {
-			//@ts-expect-error Merging UiSchema option/component records by key
+			//@ts-expect-error
 			merged[key] = Object.assign({}, l, r);
 			for (const k of COMMON_NESTED_KEYS) {
 				if (l && r && k in l && k in r) {
-					//@ts-expect-error Nested layouts/buttons merge from narrowed UiOptions
+					//@ts-expect-error
 					merged[key][k] = Object.assign({}, l[k], r[k]);
 				}
 			}

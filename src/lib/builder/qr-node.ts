@@ -30,4 +30,4 @@ export const QR_NODE_OPTIONS_SCHEMA = {
 
 export type QrNodeOptions = FromSchema<typeof QR_NODE_OPTIONS_SCHEMA>;
 
-export type QrNode = AbstractCustomizableNode<NodeType.QrCode, QrNodeOptions>;
+export interface QrNode extends AbstractCustomizableNode<NodeType.QrCode, QrNodeOptions> {}

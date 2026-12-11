@@ -54,7 +54,7 @@
       </Button>
     {/if}
   </div>
-  {#each node.values as _, i (i)}
+  {#each node.values as _, i}
     <div class="flex items-center gap-2">
       <NodeOptionInput {options} bind:value={node.values[i]} />
       <RemoveButton

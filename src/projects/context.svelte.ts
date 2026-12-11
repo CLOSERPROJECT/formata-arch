@@ -338,6 +338,7 @@ export class ProjectsContext {
 				for (let i = 0; i < this.#recentProjects.length; i++) {
 					const p = this.#recentProjects[i];
 					if (p.id === saved.id) {
+						// eslint-disable-next-line @typescript-eslint/no-unused-vars
 						const { state: _, ...meta } = saved;
 						this.#recentProjects[i] = meta;
 						break;

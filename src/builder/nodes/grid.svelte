@@ -8,7 +8,6 @@
   import type { GridCell, NodeId, NodeType } from "$lib/builder/index.js";
   import { Button } from "$lib/components/ui/button/index.js";
   import Updown from "$lib/components/updown.svelte";
-  import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
   import type { NodeProps } from "../model.js";
   import SingleDropZone from "../single-dropzone.svelte";
@@ -35,8 +34,8 @@
   const id = (x: number, y: number) => `${x}-${y}`;
 
   const { cells, grid, indexes } = $derived.by(() => {
-    const cells = new SvelteMap<NodeId, GridCell>();
-    const indexes = new SvelteMap<NodeId, number>();
+    const cells = new Map<NodeId, GridCell>();
+    const indexes = new Map<NodeId, number>();
     const grid: Array<Array<NodeId | null>> = array(node.height, () =>
       new Array(node.width).fill(null)
     );
@@ -55,8 +54,8 @@
     return { grid, cells, indexes };
   });
 
-  const idToCell = new SvelteMap<NodeId, string>();
-  const cellToId = new SvelteMap<string, NodeId>();
+  const idToCell = new Map<NodeId, string>();
+  const cellToId = new Map<string, NodeId>();
 
   function emptyCellId(cellId: string) {
     let index = 0;
@@ -85,7 +84,7 @@
   }
 
   function* elements() {
-    const seen = new SvelteSet<NodeId>();
+    const seen = new Set<NodeId>();
     for (let i = 0; i < node.height; i++) {
       const row = grid[i];
       for (let j = 0; j < node.width; j++) {
@@ -160,7 +159,7 @@
 
   function xShrink() {
     let total = createShrinkOrMove();
-    const toRemove = new SvelteSet<NodeId>();
+    const toRemove = new Set<NodeId>();
     let lastNodeId: NodeId | undefined;
     const x = node.width - 1;
     for (let i = 0; i < node.height; i++) {
@@ -219,7 +218,7 @@
 
   function yShrink() {
     let total = createShrinkOrMove();
-    const toRemove = new SvelteSet<NodeId>();
+    const toRemove = new Set<NodeId>();
     let lastNodeId: NodeId | undefined;
     const row = grid[node.height - 1];
     for (let i = 0; i < node.width; i++) {

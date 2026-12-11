@@ -24,7 +24,7 @@
 
 	let selectedIndex = $derived(0);
 	$effect(() => {
-		void files.length;
+		files.length;
 		untrack(() => {
 			if (selectedIndex >= files.length) {
 				selectedIndex = files.length - 1;
@@ -53,8 +53,6 @@
 			<CopyButton class="ml-auto" size="sm" variant="ghost" text={() => selected.copyText ?? selected.content} />
 		</div>
 		<div>
-			<!-- HTML is DOMPurify-sanitized via highlight -->
-			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html selected.content}
 		</div>
 	{:else}

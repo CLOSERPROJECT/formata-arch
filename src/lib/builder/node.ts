@@ -3,6 +3,7 @@ import type { FromSchema } from 'json-schema-to-ts';
 
 import { mergeUiSchemas } from '$lib/sjsf/theme.js';
 import { mergeSchemas } from '$lib/json-schema.js';
+import { constant } from '$lib/function.js';
 
 import {
 	OperatorType,
@@ -54,7 +55,7 @@ export interface InOperator extends AbstractOperator<OperatorType.In> {
 	values: string[];
 }
 
-export type UniqueItemsOperator = AbstractOperator<OperatorType.UniqueItems>;
+export interface UniqueItemsOperator extends AbstractOperator<OperatorType.UniqueItems> {}
 
 export interface PropertyOperator extends AbstractOperator<OperatorType.Property> {
 	propertyId: NodeId | undefined;
@@ -347,7 +348,7 @@ export const BOOLEAN_NODE_OPTIONS_SCHEMA = {
 
 export type BooleanOptions = FromSchema<typeof BOOLEAN_NODE_OPTIONS_SCHEMA>;
 
-export type BooleanNode = AbstractCustomizableNode<NodeType.Boolean, BooleanOptions>;
+export interface BooleanNode extends AbstractCustomizableNode<NodeType.Boolean, BooleanOptions> {}
 
 export const FILE_NODE_OPTIONS_SCHEMA = {
 	title: 'File options',
@@ -412,7 +413,7 @@ export const FILE_NODE_OPTIONS_SCHEMA = {
 export type FileOptions = FromSchema<typeof FILE_NODE_OPTIONS_SCHEMA> &
 	FromSchema<(typeof FILE_NODE_OPTIONS_SCHEMA)['dependencies']['multiple']['oneOf'][0]>;
 
-export type FileNode = AbstractCustomizableNode<NodeType.File, FileOptions>;
+export interface FileNode extends AbstractCustomizableNode<NodeType.File, FileOptions> {}
 
 export const TAGS_NODE_OPTIONS_SCHEMA = {
 	title: 'Tags options',
@@ -449,7 +450,7 @@ export const TAGS_NODE_OPTIONS_SCHEMA = {
 
 export type TagsOptions = FromSchema<typeof TAGS_NODE_OPTIONS_SCHEMA>;
 
-export type TagsNode = AbstractCustomizableNode<NodeType.Tags, TagsOptions>;
+export interface TagsNode extends AbstractCustomizableNode<NodeType.Tags, TagsOptions> {}
 
 export type Node =
 	| ObjectNode
@@ -470,7 +471,7 @@ export type Node =
 	| PredicateNode
 	| OperatorNode;
 
-export type CustomizableNode = Extract<Node, AbstractCustomizableNode<NodeType, object>>;
+export type CustomizableNode = Extract<Node, AbstractCustomizableNode<NodeType, any>>;
 export type CustomizableNodeType = CustomizableNode['type'];
 
 export type WidgetNode = Extract<Node, { options: { widget: string } }>;

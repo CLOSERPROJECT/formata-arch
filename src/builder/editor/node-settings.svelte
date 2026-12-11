@@ -52,7 +52,7 @@
 			return;
 		}
 		const { value } = validate(form);
-		node.options = value as typeof node.options;
+		node.options = value as any;
 	});
 </script>
 

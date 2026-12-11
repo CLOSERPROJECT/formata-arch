@@ -1,5 +1,4 @@
 import { createContext, flushSync, onDestroy, untrack } from 'svelte';
-import { SvelteMap } from 'svelte/reactivity';
 import { isSchemaValueDeepEqual } from '@sjsf/form/core';
 import type { FormValue, Schema, SchemaValue, UiSchema } from '@sjsf/form';
 import { addFormComponents, createFormValidator } from '@sjsf/ajv8-validator';
@@ -134,9 +133,9 @@ export class BuilderContext {
 	#sourceId = $state.raw<UniqueId>();
 	#targetId = $state.raw<UniqueId>();
 
-	#onDragStartHandlers = new SvelteMap<UniqueId, () => void>();
-	#beforeDropHandlers = new SvelteMap<UniqueId, () => void>();
-	#dropHandlers = new SvelteMap<UniqueId, (node: Node) => void>();
+	#onDragStartHandlers = new Map<UniqueId, () => void>();
+	#beforeDropHandlers = new Map<UniqueId, () => void>();
+	#dropHandlers = new Map<UniqueId, (node: Node) => void>();
 	#draggedNode = $state.raw<Node>();
 
 	rootNode = $state<CustomizableNode | undefined>(obj);
@@ -237,9 +236,9 @@ export class BuilderContext {
 
 	readonly schema: Schema = $derived(this.#buildOutput?.schema ?? { type: 'object' });
 	#uiSchemaOutput = $derived.by(() => {
-		void this.#buildOutput; // includes rootNode
-		void this.theme;
-		void this.resolver;
+		this.#buildOutput; // includes rootNode
+		this.theme;
+		this.resolver;
 		return untrack(() => {
 			const uiSchema =
 				this.rootNode &&
@@ -256,7 +255,7 @@ export class BuilderContext {
 							);
 							const defaultWidget = DEFAULT_WIDGETS[node.type];
 							if (node.options.widget !== defaultWidget) {
-								//@ts-expect-error Default widget key accepts narrowed WidgetType
+								//@ts-expect-error
 								components[defaultWidget] = widget;
 							}
 							return components;
@@ -357,7 +356,7 @@ export class BuilderContext {
 	}
 
 	importState(data: State) {
-		const { rootNode, ignoreWarnings, html5Validation, route } = data;
+		const { rootNode, ignoreWarnings, html5Validation, route, livePreview } = data;
 		this.rootNode = rootNode;
 		this.ignoreWarnings = ignoreWarnings;
 		this.html5Validation = html5Validation;
@@ -423,14 +422,13 @@ export class BuilderContext {
 			this.#dropHandlers.delete(id);
 			droppable.destroy();
 		});
-		const getDragged = () => this.#draggedNode;
-		const getTargetId = () => this.#targetId;
+		const self = this;
 		return {
 			get isReady() {
-				return getDragged() === undefined || options.accept(getDragged()!);
+				return self.#draggedNode === undefined || options.accept(self.#draggedNode);
 			},
 			get isOver() {
-				return getTargetId() === id;
+				return self.#targetId === id;
 			},
 			attach(element: HTMLElement) {
 				droppable.element = element;
@@ -465,10 +463,10 @@ export class BuilderContext {
 			this.#beforeDropHandlers.delete(id);
 			draggable.destroy();
 		});
-		const getSourceId = () => this.#sourceId;
+		const self = this;
 		return {
 			get isDragged() {
-				return getSourceId() === id;
+				return self.#sourceId === id;
 			},
 			attach(element: HTMLElement) {
 				draggable.element = element;
@@ -532,24 +530,22 @@ export class BuilderContext {
 		};
 		const errors: NodeIssue[] = [];
 		const warnings: NodeIssue[] = [];
-		const getNodeSchema = (node: CustomizableNode) => this.nodeSchema(node);
-		const getValidator = () => this.#validator;
-		const getRangeValueTypes = () => this.availableRangeValueTypes;
+		const self = this;
 		validateNode(
 			{
 				validateCustomizableNodeOptions(node) {
-					const schema = getNodeSchema(node);
-					const result = getValidator().validateFormValue(schema, node.options as FormValue);
+					const schema = self.nodeSchema(node);
+					const result = self.#validator.validateFormValue(schema, node.options as FormValue);
 					if (result.errors) {
 						errors.push({ nodeId: node.id, message: 'Invalid field options' });
 						console.error(result.errors);
 					}
 				},
 				getAvailableRangeValueTypes() {
-					return getRangeValueTypes();
+					return self.availableRangeValueTypes;
 				},
 				addError(node, message) {
-					//@ts-expect-error NodeIssue payload includes full node for diagnostics
+					//@ts-expect-error
 					errors.push({ nodeId: node.id, message, node });
 				},
 				addWarning(node, message) {
@@ -584,14 +580,14 @@ export class BuilderContext {
 			scope: [],
 			affectedNode: []
 		};
-		const propertyNames = new SvelteMap<NodeId, string>();
+		const propertyNames = new Map<NodeId, string>();
 		const ctx: SchemaBuilderContext = {
 			propertyNames,
 			createAndPushScope() {
-				const counter = new SvelteMap<string, number>();
+				const counter = new Map<string, number>();
 				const scope: Scope = {
 					id({ id, options: { title: str } }) {
-						const count = counter.get(str) ?? 0;
+						let count = counter.get(str) ?? 0;
 						const v = count === 0 ? str : `${str}_${count}`;
 						counter.set(str, count + 1);
 						propertyNames.set(id, v);
