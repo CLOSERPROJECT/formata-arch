@@ -92,4 +92,4 @@ export const STRING_NODE_OPTIONS_SCHEMA = {
 export type StringNodeOptions = FromSchema<typeof STRING_NODE_OPTIONS_SCHEMA> &
 	FromSchema<(typeof STRING_NODE_OPTIONS_SCHEMA)['dependencies']['widget']['oneOf'][0]>;
 
-export interface StringNode extends AbstractCustomizableNode<NodeType.String, StringNodeOptions> {}
+export type StringNode = AbstractCustomizableNode<NodeType.String, StringNodeOptions>;

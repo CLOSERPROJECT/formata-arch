@@ -259,7 +259,7 @@ const OPERATOR_SCHEMA_BUILDERS: {
 	},
 	[OperatorType.MinItems]: (ctx, op) => ({ minItems: op.value }),
 	[OperatorType.MaxItems]: (ctx, op) => ({ maxItems: op.value }),
-	[OperatorType.UniqueItems]: (ctx, op) => ({ uniqueItems: true }),
+	[OperatorType.UniqueItems]: (_ctx, _op) => ({ uniqueItems: true }),
 	// Object
 	[OperatorType.HasProperty]: (ctx, { propertyId }) => {
 		assertThing(propertyId, 'has property operator property id');
@@ -330,7 +330,7 @@ function assignSchemaOptions<T extends Pick<Schema, (typeof SCHEMA_OPTIONS_KEYS)
 	for (const key of SCHEMA_OPTIONS_KEYS) {
 		const v = source[key];
 		if (v !== undefined) {
-			// @ts-expect-error
+			// @ts-expect-error Schema option key assignment from narrowed source
 			target[key] = v;
 		} else if (target[key] === undefined) {
 			delete target[key];

@@ -17,58 +17,6 @@ type Factory<T extends NodeType, R> = (node: Extract<Node, AbstractNode<T>>) => 
 
 type Factories<R> = { [T in NodeType]?: Factory<T, R> };
 
-const basicThemeSchema: Factories<Schema> = {
-	[NodeType.Enum]: constant({
-		properties: {
-			widget: {
-				enum: ['selectWidget', 'radioWidget'] satisfies CompatibleComponentType<'selectWidget'>[]
-			}
-		}
-	}),
-	[NodeType.MultiEnum]: constant({
-		properties: {
-			widget: {
-				enum: [
-					'checkboxesWidget',
-					'multiSelectWidget'
-				] satisfies CompatibleComponentType<'checkboxesWidget'>[]
-			}
-		}
-	}),
-	[NodeType.String]: constant({
-		properties: {
-			widget: {
-				enum: [
-					'textWidget',
-					'textareaWidget',
-					'datePickerWidget'
-				] satisfies CompatibleComponentType<'textWidget'>[]
-			}
-		}
-	}),
-	[NodeType.Number]: constant({
-		properties: {
-			widget: {
-				enum: ['numberWidget', 'rangeWidget'] satisfies CompatibleComponentType<'numberWidget'>[]
-			}
-		}
-	}),
-	[NodeType.Boolean]: constant({
-		properties: {
-			widget: {
-				enum: ['checkboxWidget'] satisfies CompatibleComponentType<'checkboxWidget'>[]
-			}
-		}
-	}),
-	[NodeType.File]: constant({
-		properties: {
-			widget: {
-				enum: ['fileWidget'] satisfies CompatibleComponentType<'fileWidget'>[]
-			}
-		}
-	})
-};
-
 export const THEME_SCHEMAS: Record<Theme, Factories<Schema>> = {
 	[ActualTheme.Shadcn4]: {
 		[NodeType.Enum]: constant({

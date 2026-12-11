@@ -12,7 +12,7 @@ import GridNode from './grid.svelte';
 import ArrayNode from './array.svelte';
 import BasicField from './basic-field.svelte';
 
-type NodeComponent<T extends NodeType> = Component<NodeProps<T>, {}, 'node'>;
+type NodeComponent<T extends NodeType> = Component<NodeProps<T>, Record<string, never>, 'node'>;
 
 export const NODES: {
 	[T in NodeType]?: NodeComponent<T>;

@@ -1,7 +1,7 @@
 import { Catalog } from '$core';
-import { describe, expect, it } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
 
 import { deserialize } from './serde.js';
 import { validate } from './validation.js';

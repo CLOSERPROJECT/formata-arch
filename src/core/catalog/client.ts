@@ -1,8 +1,8 @@
 import { createDevAwareFetcher, fetchJsonTask, zod } from '$core/utils/fetch.js';
 import * as Task from 'true-myth/task';
 
-import { Schema, type Data } from './schema.js';
 import catalogMockData from './catalog.mock.json' with { type: 'json' };
+import { Schema, type Data } from './schema.js';
 
 //
 

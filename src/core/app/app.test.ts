@@ -1,6 +1,6 @@
+import { Catalog } from '$core';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { Catalog } from '$core';
 import * as Task from 'true-myth/task';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

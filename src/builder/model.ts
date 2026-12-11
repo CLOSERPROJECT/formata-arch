@@ -38,7 +38,7 @@ export interface AbstractRoute<N extends RouteName> {
 	name: N;
 }
 
-export interface EditorRoute extends AbstractRoute<RouteName.Editor> {}
+export type EditorRoute = AbstractRoute<RouteName.Editor>;
 
 export enum PreviewSubRouteName {
 	Code = 'code',
@@ -50,10 +50,6 @@ export interface PreviewRoute extends AbstractRoute<RouteName.Preview> {
 }
 
 export type Route = EditorRoute | PreviewRoute;
-
-function basicTextOptions(params: TextWidgetParams): UiOptions {
-	return { text: { ...params } };
-}
 
 export const TEXT_WIDGET_OPTIONS: Record<Theme, (params: TextWidgetParams) => UiOptions> = {
 	[ActualTheme.Shadcn4]: (params) => ({ shadcn4Text: { ...params } })

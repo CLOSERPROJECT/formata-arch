@@ -2,16 +2,16 @@ import type { Schema as JSONSchema } from '@sjsf/form';
 
 import { cloneDeep } from 'lodash';
 
-import { Schema } from './schema.js';
 import type { Data } from './types.js';
+
+import { Schema } from './schema.js';
 
 //
 
 type Entity = keyof typeof Schema.$defs;
 
 export function getEntitySchema(entity: Entity): JSONSchema {
-	const schema = cloneDeep({ ...Schema });
-	// @ts-expect-error - It's a valid reference
+	const schema = cloneDeep({ ...Schema }) as unknown as JSONSchema & { $ref?: string };
 	schema.$ref = `#/$defs/${entity}`;
 	return schema;
 }

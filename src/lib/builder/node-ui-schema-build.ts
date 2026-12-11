@@ -25,7 +25,7 @@ export interface UiSchemaBuilderContext {
 
 const UI_OPTIONS_KEYS = ['help'] as const satisfies (keyof UiOptions)[];
 
-function assignUiOptions<T extends Pick<UiOptions, (typeof UI_OPTIONS_KEYS)[number]> | {}>(
+function assignUiOptions<T extends Pick<UiOptions, (typeof UI_OPTIONS_KEYS)[number]> | object>(
 	target: UiOptions,
 	source: T
 ) {
@@ -199,7 +199,7 @@ export function buildUiSchema(ctx: UiSchemaBuilderContext, node: Node): UiSchema
 	const schema = NODE_UI_SCHEMA_BUILDERS[node.type](ctx, node as never);
 	if (schema) {
 		const entries = Object.entries(schema).filter(
-			([_, v]) => v !== undefined && Object.keys(v as {}).length > 0
+			([, v]) => v !== undefined && Object.keys(v as object).length > 0
 		);
 		return entries.length > 0 ? Object.fromEntries(entries) : undefined;
 	}

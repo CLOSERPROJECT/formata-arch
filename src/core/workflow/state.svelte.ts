@@ -1,6 +1,6 @@
 import type { Step } from '$core/stream/types.js';
-import { Catalog } from '$core';
 
+import { Catalog } from '$core';
 import { app } from '$core/app/index.js';
 
 //

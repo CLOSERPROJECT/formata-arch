@@ -22,7 +22,7 @@ export const highlighterPromise = createHighlighterCore({
 		import('@shikijs/themes/github-light-default'),
 		import('@shikijs/themes/github-dark-default')
 	],
-	langs: Object.entries(bundledLanguages).map(([_, lang]) => lang),
+	langs: Object.entries(bundledLanguages).map(([, lang]) => lang),
 	engine: createJavaScriptRegexEngine()
 });
 

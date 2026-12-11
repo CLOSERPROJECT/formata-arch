@@ -6,8 +6,8 @@
 	import { ModeWatcher } from 'mode-watcher';
 	import { onMount } from 'svelte';
 
-	import SingleFormRoute from './routes/single-form.svelte';
 	import { isSingleFormPath } from './routes/single-form-contract.js';
+	import SingleFormRoute from './routes/single-form.svelte';
 	import { themeManager } from './theme.svelte.js';
 
 	setShadcnThemeContext();

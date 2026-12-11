@@ -42,4 +42,4 @@ export const NUMBER_NODE_OPTIONS_SCHEMA = {
 
 export type NumberOptions = FromSchema<typeof NUMBER_NODE_OPTIONS_SCHEMA>;
 
-export interface NumberNode extends AbstractCustomizableNode<NodeType.Number, NumberOptions> {}
+export type NumberNode = AbstractCustomizableNode<NodeType.Number, NumberOptions>;

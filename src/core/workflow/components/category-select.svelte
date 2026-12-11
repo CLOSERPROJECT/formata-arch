@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { XIcon } from '@lucide/svelte';
-	import { app } from '$core/app/index.js';
 	import { appData } from '$core/app/app.svelte.js';
+	import { app } from '$core/app/index.js';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Select from '$lib/components/ui/select/index.js';
 

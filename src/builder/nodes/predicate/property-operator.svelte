@@ -27,7 +27,7 @@
   );
 
   $effect(() => {
-    properties;
+    void properties;
     untrack(() => {
       const pId = node.propertyId;
       if (pId === undefined || properties.has(pId)) {

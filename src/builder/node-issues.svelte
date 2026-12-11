@@ -33,7 +33,7 @@
         },
       ]}
     >
-      {#each issues as issue}
+      {#each issues as issue, i (`${issue.nodeId}-${i}`)}
         <li>{issue.message}</li>
       {/each}
     </ul>
